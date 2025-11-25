@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Express - Latest Headlines</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="scripty.js">
+    <link href="full-story-education.htm" rel="stylesheet">
+    
+</head>
+<body>
+
+<header>
+    <div class="logo">📰 News Express</div>
+    <button class="dark-toggle" onclick="toggleDarkMode()">Dark Mode <i class="fas fa-moon"></i></button>
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Pakistan</a></li>
+            <li><a href="#">World</a></li>
+            <li><a href="#">Sports</a></li>
+            <li><a href="#">Entertainment</a></li>
+            <li><a href="#">Tech</a></li>
+            <li><a href="#">Contact Us</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search news..." onkeyup="searchNews()">
+    <i class="fas fa-search search-icon"></i>
+</div>
+
+<div class="trending-tags">
+    <span>🔥 Trending:</span>
+    <a href="#">#PakistanEconomy</a>
+    <a href="#">#T20Final</a>
+    <a href="#">#AIRevolution</a>
+    <a href="#">#HealthCrisis</a>
+</div>
+
+<section class="breaking-news">
+    <span class="ticker-label">🚨 Breaking:</span>
+    <div class="slider" id="breakingTicker">
+        <span>Government announces new education reforms |</span>
+        <span>Pakistan wins T20 series against India |</span>
+        <span>Rain expected in Karachi this weekend |</span>
+        <span>New budget to be presented next week |</span>
+        <span>**Stock Market Update: Index up 2% today** |</span>
+    </div>
+</section>
+
+<main>
+    <section class="featured-article" data-link="full-story-featured-1.html"> 
+        <img src="image 8.jpg" alt="Featured Image - Solar Farm">
+        <div class="featured-content">
+            <span class="badge">Technology / Science</span>
+            <h2>Major Breakthrough: Pakistan Invests $1 Billion in Green Energy</h2>
+            <p>
+                The government has announced a massive investment plan to boost renewable energy adoption across the country, focusing on large-scale solar and wind farms to combat climate change and reduce reliance on fossil fuels.
+            </p>
+            <a href="full-story-featured-1.html" target="_blank">Read Full Story <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <div class="category-filter-dropdown">
+        <label for="categorySelect">Filter by Category:</label>
+        <select id="categorySelect" onchange="filterCategory(this.value)">
+            <option value="all">All Categories</option>
+            <option value="Politics">Politics</option>
+            <option value="Sports">Sports</option>
+            <option value="Technology / Science">Technology / Science</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="National">National</option>
+            <option value="International">International</option>
+            <option value="Business / Economy">Business / Economy</option>
+            <option value="Health">Health</option>
+            <option value="Education">Education</option>
+            <option value="Weather / Environment">Weather / Environment</option>
+            <option value="Lifestyle / Culture">Lifestyle / Culture</option>
+            <option value="Opinion / Editorial">Opinion / Editorial</option>
+        </select>
+    </div>
+    
+    <section class="top-news">
+        <h2>Top Stories</h2>
+        <div class="news-grid" id="newsGrid">
+
+            <article class="news-card" data-category="Weather / Environment">
+                <span class="badge">Weather / Environment</span>
+                <img src="image 2.jpg" alt="News 5">
+                <h3>Government launches new wildlife conservation program</h3>
+                <p>
+                    The “Weather / Environment” news category covers reports about weather conditions and environmental issues, such as storms, pollution, climate change, and natural disasters. 
+                </p>
+                <a href="full-story-wildlife.html" target="_blank">Read More</a>
+            </article>
+
+            <article class="news-card" data-category="National">
+                <span class="badge">National</span>
+                <img src="image 1.jpg" alt="National News">
+                <h3>New Education Policy introduced across the country</h3>
+                <p>
+                    The “National” news category covers important events happening within the country. It includes updates on government policies, elections, infrastructure projects, and social programs. 
+                </p>
+                <a href="full-story-education.html" target="_blank">Read More</a>
+            </article>
+
+            <article class="news-card" data-category="International">
+                <span class="badge">International</span>
+                <img src="image 3.jpg" alt="International News">
+                <h3>Global climate summit discusses urgent measures</h3>
+                <p>
+                    The “International” news category covers events happening around the world. It includes updates on global politics, international relations, and major global conflicts. 
+                </p>
+                <a href="full-story-climate.html" target="_blank">Read More</a>
+            </article>
+            
+            <article class="news-card" data-category="Politics">
+                <span class="badge">Politics</span>
+                <img src="image 4.jpg"alt="Politics News">
+                <h3>Parliament passes new healthcare legislation</h3>
+                <p>
+                    The “Politics” news category covers political developments, government decisions, and party activities. It includes legislative updates, election campaigns, and political debates.
+                </p>
+                <a href="full-story-healthcare.html" target="_blank">Read More</a>
+            </article>
+
+
+            <article class="news-card" data-category="Business / Economy">
+                <span class="badge">Business / Economy</span>
+                <img src="image 5.jpg"alt="Business News">
+                <h3>Stock market hits record high amid economic growth</h3>
+                <p>
+                    The “Business / Economy” news category covers financial and economic updates. It includes stock market trends, trade policies, and business developments. 
+                </p>
+                <a href="full-story-stockmarket.html" target="_blank">Read More</a>
+            </article>
+
+            <article class="news-card" data-category="Sports">
+                <span class="badge">Sports</span>
+                <img src="image 6.jpg" alt="Sports News">
+                <h3>National team wins international championship</h3>
+                <p>
+                    The “Sports” news category covers updates on games, tournaments, and athletic events. It includes news about cricket, football, tennis, and other popular sports. 
+                </p>
+                <a href="full-story-sports.html" target="_blank">Read More</a>
+            </article>
+
+            <article class="news-card" data-category="Entertainment">
+                <span class="badge">Entertainment</span>
+                <img src="image 7.jpg" alt="Entertainment News">
+                <h3>New blockbuster movie breaks box office records</h3>
+                <p>
+                    The “Entertainment” news category covers movies, music, television, and celebrity updates. It includes film releases, award shows, and behind-the-scenes stories.
+                </p>
+                <a href="full-story-movie.html" target="_blank">Read More</a>
+            </article>
+
+            <article class="news-card" data-category="Technology / Science">
+                <span class="badge">Technology / Science</span>
+                <img src="image 8.jpg" alt="Tech News">
+                <h3>Breakthrough in renewable energy technology announced</h3>
+                <p>
+                    The “Technology / Science” news category covers innovations, discoveries, and tech developments. It includes updates on gadgets, apps, artificial intelligence, and scientific research.
+                </p>
+                <a href="full-story-tech.html" target="_blank">Read More</a>
+            </article>
+
+            <article class="news-card" data-category="Health">
+                <span class="badge">Health</span>
+                <img src="health.jpg" alt="Health News">
+                <h3>New vaccination drive launched nationwide</h3>
+                <p>
+                    The “Health” news category covers medical news, wellness, and public health updates. It includes disease outbreaks, vaccination campaigns, and health policies.
+                </p>
+                <a href="full-story-health.html" target="_blank">Read More</a>
+            </article>
+
+            <article class="news-card" data-category="Education">
+                <span class="badge">Education</span>
+                <img src="image 9.jpg" alt="Education News">
+                <h3>New scholarship programs announced for students</h3>
+                <p>
+                    The “Education” news category covers updates related to schools, colleges, and educational policies. It includes exam results, curriculum changes, and scholarship programs.
+                </p>
+                <a href="full-story-scholarship.html" target="_blank">Read More</a>
+            </article>
+
+            <article class="news-card" data-category="Lifestyle / Culture">
+                <span class="badge">Lifestyle / Culture</span>
+                <img src="image 10.jpg" alt="Lifestyle News">
+                <h3>Annual cultural festival showcases local traditions</h3>
+                <p>
+                    The “Lifestyle / Culture” news category covers fashion, travel, food, and cultural events. It includes trends, festivals, art exhibitions, and lifestyle tips.
+                </p>
+                <a href="full-story-culture.html" target="_blank">Read More</a>
+            </article>
+
+            <article class="news-card" data-category="Opinion / Editorial">
+                <span class="badge">Opinion / Editorial</span>
+                <img src="image 1.jpg" alt="Opinion News">
+                <h3>Experts weigh in on climate change solutions</h3>
+                <p>
+                    The “Opinion / Editorial” news category features commentary, analysis, and expert opinions. It includes columns on politics, society, economics, and global events.
+                </p>
+                <a href="full-story-opinion.html" target="_blank">Read More</a>
+            </article>
+
+        </div>
+        
+        <div class="load-more-container">
+            <button id="loadMoreBtn" onclick="loadMoreNews()">Load More Stories <i class="fas fa-redo"></i></button>
+        </div>
+    </section>
+
+    <section class="live-section">
+        <h2>🎥 Live News Stream</h2>
+        <iframe src="https://www.youtube.com/embed/5qap5aO4i9A" title="Live News" allowfullscreen></iframe>
+    </section>
+
+    <div class="clock-container">
+        <p>🗓️ Today's Date: **<span id="date"></span>**</p>
+        <p>🕒 Current Time: **<span id="clock"></span>** (PKT)</p>
+    </div>
+</main>
+
+<div class="social-share-bar">
+    <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.twitter.com/" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://www.whatsapp.com/" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="mailto:info@newsexpress.com"><i class="fas fa-envelope"></i></a>
+</div>
+
+<footer>
+    <div class="newsletter-section">
+        <h3>Stay Updated! Subscribe to Our Newsletter 📧</h3>
+        <form class="newsletter-form" onsubmit="alert('Thank you for subscribing!'); return false;">
+            <input type="email" placeholder="Enter your email address" required>
+            <button type="submit">Subscribe</button>
+        </form>
+    </div>
+
+    <p>&copy; 2025 News Express | **A Service of Geo News Media Group** | All Rights Reserved</p>
+    <div class="social">
+        <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.twitter.com/" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

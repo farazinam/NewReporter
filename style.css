@@ -1,0 +1,550 @@
+/* Reset and Basic Styles */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9;
+    color: #333;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+    background-color: #1a1a2e;
+    color: #f0f0f0;
+}
+body.dark-mode a {
+    color: #8c8cd9;
+}
+body.dark-mode header, body.dark-mode footer, body.dark-mode .breaking-news {
+    background-color: #0f0f1b;
+    border-color: #333;
+}
+body.dark-mode .news-card {
+    background-color: #2c2c44;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+body.dark-mode .dark-toggle {
+    background-color: #007bff;
+    color: white;
+}
+body.dark-mode .badge {
+    background-color: #444;
+}
+body.dark-mode .search-container input,
+body.dark-mode .category-filter-dropdown select {
+    background-color: #333;
+    color: white;
+    border: 1px solid #555;
+}
+body.dark-mode .load-more-container button,
+body.dark-mode .newsletter-form button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+}
+body.dark-mode .social-share-bar a {
+    background-color: #444;
+}
+body.dark-mode .top-news h2 {
+    color: #f0f0f0;
+}
+body.dark-mode .featured-article {
+    background-color: #2c2c44;
+    border: 1px solid #444;
+    cursor: pointer; /* Added for Dark Mode */
+}
+body.dark-mode .featured-article h2 {
+    color: #f0f0f0;
+}
+
+
+/* --- HEADER STYLES --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.logo {
+    font-size: 1.8em;
+    font-weight: 900;
+    color: #4CAF50;
+}
+header nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+}
+header nav ul li a {
+    text-decoration: none;
+    color: #555;
+    padding: 10px 15px;
+    display: block;
+    font-weight: 500;
+    transition: color 0.3s, background-color 0.3s;
+    border-radius: 4px;
+}
+header nav ul li a:hover {
+    color: white;
+    background-color: #007bff;
+}
+.dark-toggle {
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+}
+.dark-toggle:hover {
+    background-color: #ddd;
+}
+
+/* --- SEARCH & TRENDING --- */
+.search-container {
+    padding: 10px 5%;
+    background-color: #f0f0f5;
+    display: flex;
+    align-items: center;
+}
+.search-container input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+.search-icon {
+    margin-left: -35px;
+    color: #999;
+    cursor: pointer;
+}
+.trending-tags {
+    padding: 10px 5%;
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+}
+.trending-tags span {
+    font-weight: bold;
+    color: #4CAF50;
+    margin-right: 15px;
+}
+.trending-tags a {
+    color: #007bff;
+    text-decoration: none;
+    padding: 5px 10px;
+    border: 1px solid #007bff;
+    border-radius: 20px;
+    margin-right: 8px;
+    font-size: 0.85em;
+    transition: background-color 0.3s, color 0.3s;
+}
+.trending-tags a:hover {
+    background-color: #007bff;
+    color: white;
+}
+body.dark-mode .trending-tags {
+    background-color: #1a1a2e;
+    border-color: #333;
+}
+body.dark-mode .trending-tags a {
+    border-color: #8c8cd9;
+    color: #8c8cd9;
+}
+body.dark-mode .trending-tags a:hover {
+    background-color: #8c8cd9;
+    color: #1a1a2e;
+}
+
+/* --- CATEGORY FILTER DROPDOWN --- */
+.category-filter-dropdown {
+    padding: 15px 5%;
+    background-color: #f4f4f9;
+    border-bottom: 1px solid #eee;
+}
+.category-filter-dropdown label {
+    font-weight: bold;
+    margin-right: 10px;
+    color: #444;
+}
+.category-filter-dropdown select {
+    padding: 10px 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    background-color: white;
+    font-size: 16px;
+}
+
+/* --- BREAKING NEWS TICKER --- */
+.breaking-news {
+    background-color: #333;
+    color: white;
+    padding: 8px 5%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.ticker-label {
+    background-color: #e74c3c;
+    padding: 5px 10px;
+    font-weight: bold;
+    margin-right: 15px;
+    border-radius: 3px;
+    animation: pulse 1.5s infinite alternate;
+}
+@keyframes pulse {
+    from {box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);}
+    to {box-shadow: 0 0 5px 5px rgba(231, 76, 60, 0);}
+}
+.slider {
+    animation: slide 15s linear infinite;
+    display: inline-block;
+}
+.slider span {
+    margin-right: 30px;
+}
+@keyframes slide {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* --- MAIN CONTENT LAYOUT --- */
+main {
+    padding: 20px 5%;
+}
+.top-news h2 {
+    border-bottom: 3px solid #007bff;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Featured Article Section */
+.featured-article {
+    display: flex;
+    margin-bottom: 30px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+    cursor: pointer; /* Added: Poore article ko clickable banane ke liye */
+    transition: box-shadow 0.3s;
+}
+.featured-article:hover {
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+.featured-article img {
+    width: 50%;
+    max-height: 400px;
+    object-fit: cover;
+}
+.featured-content {
+    padding: 30px;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.featured-content .badge {
+    align-self: flex-start;
+}
+.featured-content h2 {
+    border-bottom: none;
+    margin-top: 10px;
+    font-size: 2em;
+    color: #333;
+}
+.featured-content p {
+    color: #666;
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+.featured-content a {
+    align-self: flex-start;
+    margin-top: 15px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    position: relative; /* Z-index ke liye zaroori */
+    z-index: 2; /* Taaki yeh button click ho sake, poora card nahi */
+}
+.featured-content a:hover {
+    background-color: #45a049;
+}
+
+/* News Grid */
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* NEWS CARD STYLES */
+.news-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    padding-bottom: 15px;
+    cursor: pointer; /* Added: Poore card ko clickable banane ke liye */
+}
+.news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+.news-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.news-card .badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #007bff;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+.news-card h3 {
+    padding: 0 15px;
+    color: #333;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+.news-card p {
+    padding: 0 15px;
+    color: #666;
+    font-size: 0.9em;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.news-card a {
+    display: inline-block;
+    padding: 5px 15px 0;
+    color: #4CAF50;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+    z-index: 2; /* Taaki yeh link click ho sake, poora card nahi */
+}
+.news-card a:hover {
+    text-decoration: underline;
+    color: #45a049;
+}
+
+/* --- LOAD MORE BUTTON --- */
+.load-more-container {
+    text-align: center;
+    margin-top: 30px;
+}
+#loadMoreBtn {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+#loadMoreBtn:hover {
+    background-color: #45a049;
+}
+#loadMoreBtn i {
+    margin-left: 10px;
+}
+
+/* --- LIVE YOUTUBE & CLOCK --- */
+.live-section {
+    margin-top: 40px;
+}
+.live-section h2 {
+    color: #e74c3c;
+    border-bottom: 2px solid #e74c3c;
+    padding-bottom: 5px;
+}
+.live-section iframe {
+    width: 100%;
+    height: 500px;
+    border: 5px solid #ccc;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+.clock-container {
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid #ddd;
+    margin-top: 30px;
+}
+.clock-container p {
+    margin: 5px 0;
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+/* --- FLOATING SOCIAL SHARE BAR --- */
+.social-share-bar {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    background-color: transparent;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    padding: 5px;
+    border-radius: 5px 0 0 5px;
+}
+.social-share-bar a {
+    background-color: #007bff;
+    color: white;
+    padding: 12px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 1.2em;
+    transition: background-color 0.3s;
+}
+.social-share-bar a:hover {
+    background-color: #0056b3;
+}
+
+/* --- FOOTER & NEWSLETTER --- */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px 5%;
+}
+.newsletter-section {
+    padding: 20px 0;
+    border-bottom: 1px solid #555;
+    margin-bottom: 15px;
+}
+.newsletter-section h3 {
+    margin-top: 0;
+    color: #4CAF50;
+}
+.newsletter-form {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+.newsletter-form input[type="email"] {
+    padding: 10px;
+    border: none;
+    border-radius: 5px 0 0 5px;
+    width: 300px;
+    max-width: 100%;
+}
+.newsletter-form button {
+    padding: 10px 15px;
+    border: none;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.newsletter-form button:hover {
+    background-color: #45a049;
+}
+footer p {
+    margin: 5px 0;
+    font-size: 0.9em;
+}
+footer .social a {
+    color: white; /* Icons ka color white rahe */
+    text-decoration: none;
+}
+footer .social i {
+    font-size: 1.5em;
+    margin: 0 10px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+footer .social i:hover {
+    color: #007bff;
+}
+
+/* --- Media Query for responsiveness --- */
+@media (max-width: 992px) {
+    .featured-article {
+        flex-direction: column;
+    }
+    .featured-article img, .featured-content {
+        width: 100%;
+        max-height: initial;
+    }
+}
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+    }
+    header nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 10px;
+    }
+    header nav ul li a {
+        padding: 5px 10px;
+    }
+    .dark-toggle {
+        order: -1;
+        align-self: flex-start;
+        margin-bottom: 10px;
+    }
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+    .live-section iframe {
+        height: 300px;
+    }
+    .social-share-bar {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        transform: none;
+        flex-direction: row;
+        justify-content: space-around;
+        background-color: #1a1a2e;
+        border-radius: 0;
+        padding: 0;
+    }
+    .social-share-bar a {
+        margin: 0;
+        padding: 10px;
+        flex-grow: 1;
+        border-radius: 0; 
+    }
+    .newsletter-form {
+        flex-direction: column;
+        align-items: center;
+    }
+    .newsletter-form input[type="email"], .newsletter-form button {
+        width: 80%;
+        margin: 5px 0;
+        border-radius: 5px;
+    }
+}
